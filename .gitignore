@@ -1,0 +1,9 @@
+/target/
+pam/pam_fastface.so
+selinux/fastface.mod
+selinux/fastface.pp
+*.onnx
+*.cred
+*.sock
+*.log
+.DS_Store

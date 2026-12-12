@@ -1,0 +1,34 @@
+# FastFace configuration (/etc/fastface/config.toml)
+# Changes are hot-reloaded automatically on the next authentication attempt.
+
+# Path to your IR (or RGB) V4L2 video capture device.
+# Tip: prefer a stable symlink from `ls -l /dev/v4l/by-path/` over `/dev/videoN`,
+# since video node numbers can shift across reboots.
+device_path = "/dev/video2"
+
+# Directory containing SHA-256 verified ONNX models (det_500m.onnx, w600k_mbf.onnx)
+model_dir = "/usr/local/share/fastface/models"
+
+# Root-only directory for encrypted face templates (<user>.cred)
+store_dir = "/var/lib/fastface/models"
+
+# ArcFace cosine similarity threshold (higher = stricter; 0.40 - 0.48 works well on IR)
+threshold = 0.42
+
+# SCRFD-500M face detection confidence threshold
+det_confidence = 0.50
+
+# Timeout in seconds before returning PAM_IGNORE (falling back to fingerprint/password)
+timeout_sec = 4.0
+
+# ONNX Runtime intra-op CPU threads (4 is a good balance on modern multi-core CPUs)
+cpu_threads = 4
+
+# Skip face unlock automatically when the laptop lid is closed
+abort_if_lid_closed = true
+
+# Master disable switch
+disabled = false
+
+# Automatically recover latched/black USB IR cameras via usbreset + linux-enable-ir-emitter
+auto_recover_ir = true

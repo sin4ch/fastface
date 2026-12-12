@@ -1,0 +1,47 @@
+module fastface 1.0;
+
+require {
+    type init_t;
+    type unconfined_service_t;
+    type var_run_t;
+    type tmpfs_t;
+    type xdm_t;
+    type policykit_auth_t;
+    type local_login_t;
+    attribute file_type;
+    class dir { create setattr getattr search read open rmdir remove_name add_name write relabelto relabelfrom mounton };
+    class sock_file { create setattr getattr write read unlink };
+    class unix_stream_socket connectto;
+    class filesystem associate;
+}
+
+type fastface_var_run_t;
+typeattribute fastface_var_run_t file_type;
+
+allow fastface_var_run_t tmpfs_t:filesystem associate;
+
+# Automatic labeling when systemd or the daemon creates /run/fastface and auth.sock
+type_transition init_t var_run_t:dir fastface_var_run_t "fastface";
+type_transition unconfined_service_t var_run_t:dir fastface_var_run_t "fastface";
+type_transition unconfined_service_t fastface_var_run_t:sock_file fastface_var_run_t;
+
+# Allow systemd and the daemon to manage /run/fastface and /run/fastface/auth.sock
+allow init_t fastface_var_run_t:dir { create setattr getattr search read open rmdir remove_name add_name write relabelto relabelfrom mounton };
+allow init_t fastface_var_run_t:sock_file { unlink getattr setattr };
+
+allow unconfined_service_t fastface_var_run_t:dir { create setattr getattr search read open rmdir remove_name add_name write };
+allow unconfined_service_t fastface_var_run_t:sock_file { create setattr getattr write read unlink };
+
+# Allow GDM/GNOME lockscreen (xdm_t), polkit (policykit_auth_t), and TTY login (local_login_t)
+# to connect to fastface-daemon's Unix socket (and nothing else)
+allow xdm_t fastface_var_run_t:dir { search getattr };
+allow xdm_t fastface_var_run_t:sock_file { write getattr };
+allow xdm_t unconfined_service_t:unix_stream_socket connectto;
+
+allow policykit_auth_t fastface_var_run_t:dir { search getattr };
+allow policykit_auth_t fastface_var_run_t:sock_file { write getattr };
+allow policykit_auth_t unconfined_service_t:unix_stream_socket connectto;
+
+allow local_login_t fastface_var_run_t:dir { search getattr };
+allow local_login_t fastface_var_run_t:sock_file { write getattr };
+allow local_login_t unconfined_service_t:unix_stream_socket connectto;

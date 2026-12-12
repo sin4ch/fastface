@@ -1,0 +1,27 @@
+[package]
+name = "fastface"
+version = "2.0.0"
+edition = "2021"
+license = "MIT"
+description = "Ultra-low-latency Linux PAM facial authentication daemon (Rust + ONNX Runtime + raw V4L2 + TPM2-sealed templates)"
+repository = "https://github.com/sin4ch/fastface"
+homepage = "https://github.com/sin4ch/fastface"
+readme = "README.md"
+keywords = ["linux", "pam", "face-recognition", "biometrics", "v4l2"]
+categories = ["authentication", "command-line-utilities", "os::linux-apis"]
+
+[dependencies]
+clap = { version = "4.5", features = ["derive"] }
+libc = "0.2"
+ndarray = "0.17"
+ort = "2.0.0-rc.15"
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+sha2 = "0.10"
+toml = "1.0"
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+strip = "symbols"
