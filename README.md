@@ -2,7 +2,6 @@
 
 **Hardware-speed facial authentication for Linux PAM (`sudo`, GDM, lockscreen, Polkit).**
 
-[![CI](https://github.com/sin4ch/fastface/actions/workflows/ci.yml/badge.svg)](https://github.com/sin4ch/fastface/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-emerald.svg)](LICENSE)
 [![Rust](https://img.shields.io/badge/Rust-2021-orange.svg)](https://www.rust-lang.org)
 [![Platform: Linux](https://img.shields.io/badge/Platform-Linux%20PAM-blue.svg)](#installation)
